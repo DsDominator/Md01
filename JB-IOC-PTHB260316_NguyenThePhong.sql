@@ -76,11 +76,11 @@ insert into payment(booking_id, payment_method, payment_date, payment_amount) va
                                                                                   (10,'Cash','2025-03-14',800.0);
 
 ---Cau 3---
-create view booking_room_view as
-select room.room_id,total_amount,check_in_date,check_out_date,room_status,room_price from booking join room on booking.room_id = room.room_id;
-update booking_room_view
+update booking b
 set total_amount = room_price*(check_out_date-check_in_date)
-where (room_status ilike 'Booked') and (check_in_date < current_date);
+from Room r
+where b.room_id = r.room_id and
+(room_status ilike 'Booked') and (check_in_date < current_date);
 ---Cau 4---
 delete from payment
 where (payment_method ilike 'Cash') and (payment_amount <500);
